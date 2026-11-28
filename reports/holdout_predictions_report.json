@@ -1,0 +1,44 @@
+{
+  "generated_at_utc": "2026-11-28T16:49:01.020577+00:00",
+  "model": {
+    "tracking_uri": "sqlite:///mlflow.db",
+    "registered_model_name": "mp211_catch_regressor",
+    "champion_alias": "champion",
+    "champion_version": 2,
+    "champion_run_id": "86736bcb71d54fb1a5c33c39b4b0b704",
+    "model_uri": "models:/mp211_catch_regressor@champion",
+    "joblib_parity_max_diff": 0.0
+  },
+  "input": {
+    "holdout_path": "data/raw/holdout_features.csv",
+    "holdout_rows": 250,
+    "holdout_sha256": "0e3507091e050c007aafe720160285f677d81faeec7dd36896df3f72d93fe306",
+    "features_used": [
+      "trip_hours",
+      "distance_from_shore_km",
+      "crew",
+      "wave_height_m",
+      "water_temp_c",
+      "net_length_m",
+      "boat",
+      "harbour"
+    ]
+  },
+  "output": {
+    "predictions_path": "predictions/holdout_predictions.csv",
+    "predictions_sha256": "a1c5218ca607a621dece90cc93c1ef57ee3254d3cd444939ba54e0edc1cbe1ea",
+    "passed": true,
+    "columns": [
+      "record_id",
+      "prediction"
+    ],
+    "row_count": 250,
+    "unique_record_ids": 250,
+    "null_count": 0,
+    "min_prediction": 42.1479,
+    "median_prediction": 275.3218,
+    "mean_prediction": 268.2293,
+    "max_prediction": 485.3998,
+    "negative_prediction_count": 0
+  }
+}

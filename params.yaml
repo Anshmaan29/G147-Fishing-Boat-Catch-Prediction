@@ -17,6 +17,7 @@ paths:
   training_report: "reports/training_metrics.json"
   model_output: "models/model.joblib"
   predictions_output: "predictions/holdout_predictions.csv"
+  predictions_report: "reports/holdout_predictions_report.json"
   monitoring_report: "reports/monitoring_report.json"
 
 features:
