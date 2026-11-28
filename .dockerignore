@@ -1,0 +1,39 @@
+# Virtual environments & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Version control & CI
+.git/
+.gitignore
+.github/
+.dvc/
+.dvcignore
+
+# Raw/processed datasets & MLflow artifacts
+data/
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Non-runtime project directories & docs
+tests/
+reports/
+predictions/
+monitoring/
+k8s/
+*.md
+requirements-dev.txt
+pyproject.toml
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
