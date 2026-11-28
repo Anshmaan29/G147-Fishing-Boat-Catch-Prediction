@@ -1,0 +1,104 @@
+{
+  "tracking_uri": "sqlite:///mlflow.db",
+  "experiment_name": "mp211_fishing_catch",
+  "registered_model_name": "mp211_catch_regressor",
+  "registered_version": 1,
+  "champion_alias": "champion",
+  "best_model_name": "ridge",
+  "best_run_id": "7080b80a5cb34d0dbe8431296dd6e767",
+  "best_metrics": {
+    "val_mae": 20.8744,
+    "val_rmse": 27.2308,
+    "val_r2": 0.9273,
+    "cv_mae_mean": 20.672,
+    "cv_mae_std": 0.5297,
+    "train_full_mae": 20.4233
+  },
+  "data_sha256": "0faf352daec89cba65bd40f53b507344e2c4446a1940cb33469bca7c303ee1c4",
+  "features": [
+    "trip_hours",
+    "distance_from_shore_km",
+    "crew",
+    "wave_height_m",
+    "water_temp_c",
+    "net_length_m",
+    "boat",
+    "harbour"
+  ],
+  "target": "catch_kg",
+  "model_output_path": "D:\\ExtraProjects\\MLOps_miniproject\\G147_MP211\\models\\model.joblib",
+  "runs": [
+    {
+      "model_name": "ridge",
+      "run_id": "7080b80a5cb34d0dbe8431296dd6e767",
+      "model_uri": "models:/m-ffc4fdd18f584fa6b8b7cc54dfaa2621",
+      "hyperparameters": {
+        "alpha": 1.0
+      },
+      "metrics": {
+        "val_mae": 20.8744,
+        "val_rmse": 27.2308,
+        "val_r2": 0.9273,
+        "cv_mae_mean": 20.672,
+        "cv_mae_std": 0.5297,
+        "train_full_mae": 20.4233
+      }
+    },
+    {
+      "model_name": "random_forest",
+      "run_id": "dd62bf0db74d4f7b9409ad71cecf707f",
+      "model_uri": "models:/m-86ca92459af142bb808ce854586903c7",
+      "hyperparameters": {
+        "n_estimators": 200,
+        "max_depth": 12,
+        "min_samples_leaf": 2
+      },
+      "metrics": {
+        "val_mae": 28.0582,
+        "val_rmse": 35.5908,
+        "val_r2": 0.8757,
+        "cv_mae_mean": 27.3757,
+        "cv_mae_std": 0.8813,
+        "train_full_mae": 11.5714
+      }
+    },
+    {
+      "model_name": "hist_gradient_boosting",
+      "run_id": "38f1456a635f4ed5ae530952e7f35f73",
+      "model_uri": "models:/m-75d183f4c62c47cfae6aa6359eb7080a",
+      "hyperparameters": {
+        "max_iter": 250,
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "min_samples_leaf": 10
+      },
+      "metrics": {
+        "val_mae": 24.5412,
+        "val_rmse": 31.1027,
+        "val_r2": 0.9051,
+        "cv_mae_mean": 24.6117,
+        "cv_mae_std": 0.7115,
+        "train_full_mae": 7.1845
+      }
+    },
+    {
+      "model_name": "gradient_boosting",
+      "run_id": "862618f47f7d4420a83731703c441d07",
+      "model_uri": "models:/m-a07e8f409af0469fb8914a3d6bb52fac",
+      "hyperparameters": {
+        "n_estimators": 200,
+        "learning_rate": 0.05,
+        "max_depth": 4,
+        "subsample": 0.9
+      },
+      "metrics": {
+        "val_mae": 23.938,
+        "val_rmse": 29.7661,
+        "val_r2": 0.9131,
+        "cv_mae_mean": 23.5651,
+        "cv_mae_std": 0.7983,
+        "train_full_mae": 11.4915
+      }
+    }
+  ]
+}

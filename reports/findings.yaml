@@ -38,10 +38,10 @@ data_issues:
     true_levels: 3         # how many real categories there are after cleaning
 
 tracking:
-  experiment_name: null
-  best_run_id: null        # the MLflow run id of your v1 model
-  registered_model_name: null
-  champion_version: null
+  experiment_name: "mp211_fishing_catch"
+  best_run_id: "7080b80a5cb34d0dbe8431296dd6e767"        # the MLflow run id of your v1 model
+  registered_model_name: "mp211_catch_regressor"
+  champion_version: 1
 
 monitoring:
   psi:                     # cleaned train.csv vs later.csv, 10 bins

@@ -14,6 +14,7 @@ paths:
   processed_train: "data/processed/train_clean.csv"
   findings: "reports/findings.yaml"
   audit_report: "reports/data_audit.json"
+  training_report: "reports/training_metrics.json"
   model_output: "models/model.joblib"
   predictions_output: "predictions/holdout_predictions.csv"
   monitoring_report: "monitoring/drift_report.json"
