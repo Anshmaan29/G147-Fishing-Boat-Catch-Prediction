@@ -1,0 +1,263 @@
+{
+  "data_issues": {
+    "leaking_column": {
+      "present": true,
+      "column": "kg_sold_at_auction"
+    },
+    "unit_mixup": {
+      "present": false,
+      "column": null,
+      "group_value": null,
+      "factor": null
+    },
+    "sentinel_value": {
+      "present": false,
+      "column": null,
+      "value": null,
+      "count": null
+    },
+    "duplicate_rows": {
+      "present": false,
+      "count": null
+    },
+    "stuck_sensor": {
+      "present": false,
+      "column": null,
+      "start_date": null,
+      "end_date": null
+    },
+    "target_typos": {
+      "present": true,
+      "count": 8
+    },
+    "spelling_variants": {
+      "present": true,
+      "column": "boat",
+      "true_levels": 3
+    }
+  },
+  "cleaning_summary": {
+    "rows_before": 1000,
+    "rows_after": 1000,
+    "cols_before": 12,
+    "cols_after": 11,
+    "actions": [
+      "Dropped leaking column 'kg_sold_at_auction'.",
+      "Divided 8 10x typo values in 'catch_kg' (>= 1428.0) by 10.0.",
+      "Canonicalized 150 spelling-variant rows in 'boat' into 3 levels (['country_boat', 'motorised', 'trawler'])."
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "rows": 1000,
+    "columns": [
+      "record_id",
+      "date",
+      "trip_hours",
+      "distance_from_shore_km",
+      "crew",
+      "wave_height_m",
+      "water_temp_c",
+      "net_length_m",
+      "boat",
+      "harbour",
+      "catch_kg"
+    ],
+    "null_counts": {
+      "record_id": 0,
+      "date": 0,
+      "trip_hours": 0,
+      "distance_from_shore_km": 0,
+      "crew": 0,
+      "wave_height_m": 0,
+      "water_temp_c": 0,
+      "net_length_m": 0,
+      "boat": 0,
+      "harbour": 0,
+      "catch_kg": 0
+    },
+    "target_min": 101.0,
+    "target_median": 377.7,
+    "target_mean": 373.96,
+    "target_max": 648.7,
+    "categorical_levels": {
+      "boat": [
+        "country_boat",
+        "motorised",
+        "trawler"
+      ],
+      "harbour": [
+        "Lagoon",
+        "North Jetty",
+        "South Jetty"
+      ]
+    }
+  },
+  "raw_sha256_verified": {
+    "train.csv": "0faf352daec89cba65bd40f53b507344e2c4446a1940cb33469bca7c303ee1c4",
+    "later.csv": "28736cc4a8d193545f91fb32a6ccd9d1792d351bcb00317205f4ae4bc3283fe9",
+    "holdout_features.csv": "0e3507091e050c007aafe720160285f677d81faeec7dd36896df3f72d93fe306"
+  },
+  "cleaned_output_path": "D:\\ExtraProjects\\MLOps_miniproject\\G147_MP211\\data\\processed\\train_clean.csv",
+  "before_stats": {
+    "rows": 1000,
+    "cols": 12,
+    "catch_kg_min": 101.0,
+    "catch_kg_median": 378.7,
+    "catch_kg_mean": 395.54,
+    "catch_kg_max": 4205.0,
+    "boat_unique_count": 19,
+    "has_kg_sold_at_auction": true
+  },
+  "after_stats": {
+    "rows": 1000,
+    "cols": 11,
+    "catch_kg_min": 101.0,
+    "catch_kg_median": 377.7,
+    "catch_kg_mean": 373.96,
+    "catch_kg_max": 648.7,
+    "boat_unique_count": 3,
+    "has_kg_sold_at_auction": false
+  },
+  "evidence_highlights": {
+    "leaking_column": {
+      "extra_columns_not_in_holdout": [
+        "kg_sold_at_auction"
+      ],
+      "candidates": [
+        {
+          "column": "kg_sold_at_auction",
+          "missing_from_holdout": true,
+          "spearman_corr": 0.971854,
+          "pearson_corr_bulk": 0.998127
+        }
+      ]
+    },
+    "unit_mixup_max_min_ratios": {
+      "trip_hours": 1.0319,
+      "distance_from_shore_km": 1.0473,
+      "crew": 1.0545,
+      "wave_height_m": 1.0619,
+      "water_temp_c": 1.0015,
+      "net_length_m": 1.0473
+    },
+    "sentinel_value_candidates": [],
+    "duplicate_rows": {
+      "exact_duplicate_rows": 0,
+      "duplicate_record_ids": 0,
+      "duplicates_ignoring_record_id": 0
+    },
+    "stuck_sensor_longest_runs": {
+      "trip_hours": {
+        "value": 14.1,
+        "row_count": 2,
+        "unique_days": 2,
+        "start_date": "2026-02-04",
+        "end_date": "2026-02-05"
+      },
+      "distance_from_shore_km": {
+        "value": 28.1,
+        "row_count": 2,
+        "unique_days": 1,
+        "start_date": "2026-01-13",
+        "end_date": "2026-01-13"
+      },
+      "crew": {
+        "value": 10.0,
+        "row_count": 3,
+        "unique_days": 2,
+        "start_date": "2026-02-15",
+        "end_date": "2026-02-16"
+      },
+      "wave_height_m": {
+        "value": 1.03,
+        "row_count": 2,
+        "unique_days": 1,
+        "start_date": "2026-03-26",
+        "end_date": "2026-03-26"
+      },
+      "water_temp_c": {
+        "value": 28.5,
+        "row_count": 2,
+        "unique_days": 2,
+        "start_date": "2026-01-26",
+        "end_date": "2026-01-27"
+      },
+      "net_length_m": {
+        "value": 209.0,
+        "row_count": 1,
+        "unique_days": 1,
+        "start_date": "2026-01-01",
+        "end_date": "2026-01-01"
+      }
+    },
+    "target_typos": {
+      "threshold_min_typo": 1428.0,
+      "bulk_max": 648.7,
+      "empty_gap_kg": 779.3,
+      "gap_ratio": 2.2013,
+      "scaled_in_bulk_fraction": 1.0,
+      "affected_record_ids": [
+        "R00106",
+        "R00107",
+        "R00228",
+        "R00361",
+        "R00371",
+        "R00399",
+        "R00568",
+        "R00913"
+      ],
+      "affected_values": [
+        4205.0,
+        3739.0,
+        3656.0,
+        2971.0,
+        2904.0,
+        2808.0,
+        2270.0,
+        1428.0
+      ],
+      "corrected_values_div_factor": [
+        420.5,
+        373.9,
+        365.6,
+        297.1,
+        290.4,
+        280.8,
+        227.0,
+        142.8
+      ]
+    },
+    "spelling_variants": {
+      "boat": {
+        "true_levels": 3,
+        "raw_unique_count": 19,
+        "affected_rows": 150,
+        "non_canonical_variants": [
+          " country_boat",
+          " motorised",
+          " trawler",
+          "COUNTRY_BOAT",
+          "Country_Boat",
+          "MOTORISED",
+          "Motorised",
+          "TRAWLER",
+          "Trawler",
+          "cou.",
+          "country boat",
+          "country_boat ",
+          "mot.",
+          "motorised ",
+          "tra.",
+          "trawler "
+        ]
+      },
+      "harbour": {
+        "true_levels": 3,
+        "raw_unique_count": 3,
+        "affected_rows": 0,
+        "non_canonical_variants": []
+      }
+    }
+  }
+}
