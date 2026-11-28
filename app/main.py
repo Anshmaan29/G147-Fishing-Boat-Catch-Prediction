@@ -207,9 +207,11 @@ app = FastAPI(
 )
 
 
-@app.get("/health")
+@app.get("/health", responses={503: {"description": "Champion model is unavailable"}})
 def health() -> dict[str, str]:
     """Liveness and readiness health check endpoint."""
+    if getattr(app.state, "model", None) is None:
+        raise HTTPException(status_code=503, detail="Champion model is unavailable.")
     return {"status": "ok"}
 
 

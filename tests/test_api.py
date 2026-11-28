@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -53,6 +54,19 @@ def test_health_endpoint_returns_ok() -> None:
         response = client.get("/health")
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
+
+
+def test_health_endpoint_returns_503_when_champion_is_missing(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, restore_app_model: None
+) -> None:
+    monkeypatch.setenv("MP211_MODEL_PATH", str(tmp_path / "missing.joblib"))
+    app.state.model = None
+
+    with TestClient(app) as client:
+        response = client.get("/health")
+
+    assert response.status_code == 503
+    assert response.json() == {"detail": "Champion model is unavailable."}
 
 
 def test_predict_endpoint_succeeds_with_champion_model() -> None:

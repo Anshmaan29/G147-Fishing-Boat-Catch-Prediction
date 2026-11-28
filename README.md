@@ -309,7 +309,7 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
 ### Endpoints & Client Validation Rules
-- `GET /health` -> HTTP `200` `{"status": "ok"}`
+- `GET /health` returns HTTP `200` with `{"status": "ok"}` once the champion model is loaded. It returns HTTP `503` while the model is unavailable.
 - `POST /predict` -> expects exact 8 fields (`ConfigDict(extra="forbid")`), enforcing:
   - `wave_height_m <= 5` (`Field(..., le=5)`) — rejects `> 5` with HTTP `422` before model inference
   - `trip_hours >= 1.5` (`Field(..., ge=1.5)`) — rejects `< 1.5` with HTTP `422` before model inference
@@ -404,6 +404,18 @@ kubectl apply -f k8s/service.yaml
 ---
 
 ## 16. Reproducibility & Limitations
+
+### Rebuild the registry on a fresh clone
+
+The committed `mlflow.db` records the original runs and aliases. Its model artifact paths belong to the machine that trained those runs. With the pinned dependencies installed, rebuild the registry using the group's original ZIP and a new destination directory.
+
+```bash
+python scripts/rebuild_registry.py "/path/to/G147_MP211.zip" "../g147-rebuild"
+```
+
+The command checks the three CSV checksums, then runs cleaning, training, monitoring, and holdout prediction in the new directory. It generates `mlflow.db`, the model artifacts, and `predictions/holdout_predictions.csv`. The prediction step loads the rebuilt `@champion` and checks that it agrees with `models/model.joblib`.
+
+Keep the rebuilt registry at that path because MLflow records absolute artifact paths. The directory contains the original course data. Keep it local and use a new destination if you need to rebuild again.
 
 - **Reproducibility:** Every pipeline stage reads configurable paths, hyperparameters, PSI bin counts, and split ratios from `params.yaml` via `yaml.safe_load`, fixes `random_state: 42`, pins all library versions in `requirements.txt`, records exact raw CSV SHA-256 hashes (`data_sha256`) in every MLflow run, and tracks raw data hashes in `.dvc` files.
 - **Current limitations:**
