@@ -1,0 +1,274 @@
+{
+  "data_sha256": "0faf352daec89cba65bd40f53b507344e2c4446a1940cb33469bca7c303ee1c4",
+  "later_sha256": "28736cc4a8d193545f91fb32a6ccd9d1792d351bcb00317205f4ae4bc3283fe9",
+  "psi_analysis": {
+    "bins": 10,
+    "epsilon": 1e-06,
+    "psi": {
+      "trip_hours": 0.0325,
+      "distance_from_shore_km": 0.0437,
+      "crew": 0.027,
+      "wave_height_m": 5.2959,
+      "water_temp_c": 0.0739,
+      "net_length_m": 0.037
+    },
+    "most_drifted_feature": "wave_height_m",
+    "details": {
+      "trip_hours": {
+        "psi": 0.0325,
+        "bins": 10,
+        "binning_strategy": "quantile",
+        "zero_expected_bins": 0,
+        "zero_actual_bins": 0,
+        "expected_counts": [
+          100,
+          90,
+          107,
+          100,
+          102,
+          98,
+          97,
+          101,
+          103,
+          102
+        ],
+        "actual_counts": [
+          29,
+          19,
+          27,
+          33,
+          29,
+          27,
+          38,
+          39,
+          33,
+          26
+        ],
+        "psi_exact": 0.03254033500752125
+      },
+      "distance_from_shore_km": {
+        "psi": 0.0437,
+        "bins": 10,
+        "binning_strategy": "quantile",
+        "zero_expected_bins": 0,
+        "zero_actual_bins": 0,
+        "expected_counts": [
+          100,
+          99,
+          100,
+          101,
+          100,
+          98,
+          102,
+          98,
+          102,
+          100
+        ],
+        "actual_counts": [
+          21,
+          33,
+          26,
+          31,
+          19,
+          31,
+          39,
+          29,
+          34,
+          37
+        ],
+        "psi_exact": 0.04374850817277347
+      },
+      "crew": {
+        "psi": 0.027,
+        "bins": 10,
+        "binning_strategy": "quantile",
+        "zero_expected_bins": 0,
+        "zero_actual_bins": 0,
+        "expected_counts": [
+          59,
+          112,
+          99,
+          94,
+          90,
+          89,
+          95,
+          100,
+          98,
+          164
+        ],
+        "actual_counts": [
+          16,
+          27,
+          23,
+          28,
+          31,
+          33,
+          32,
+          38,
+          27,
+          45
+        ],
+        "psi_exact": 0.026973982830737365
+      },
+      "wave_height_m": {
+        "psi": 5.2959,
+        "bins": 10,
+        "binning_strategy": "quantile",
+        "zero_expected_bins": 0,
+        "zero_actual_bins": 4,
+        "expected_counts": [
+          99,
+          97,
+          101,
+          98,
+          105,
+          99,
+          99,
+          102,
+          100,
+          100
+        ],
+        "actual_counts": [
+          0,
+          0,
+          0,
+          0,
+          19,
+          35,
+          30,
+          25,
+          31,
+          160
+        ],
+        "psi_exact": 5.295882680064253
+      },
+      "water_temp_c": {
+        "psi": 0.0739,
+        "bins": 10,
+        "binning_strategy": "quantile",
+        "zero_expected_bins": 0,
+        "zero_actual_bins": 0,
+        "expected_counts": [
+          99,
+          94,
+          106,
+          97,
+          93,
+          108,
+          94,
+          105,
+          97,
+          107
+        ],
+        "actual_counts": [
+          25,
+          24,
+          17,
+          22,
+          30,
+          31,
+          29,
+          42,
+          33,
+          47
+        ],
+        "psi_exact": 0.07390136067597582
+      },
+      "net_length_m": {
+        "psi": 0.037,
+        "bins": 10,
+        "binning_strategy": "quantile",
+        "zero_expected_bins": 0,
+        "zero_actual_bins": 0,
+        "expected_counts": [
+          100,
+          100,
+          100,
+          99,
+          101,
+          99,
+          101,
+          100,
+          100,
+          100
+        ],
+        "actual_counts": [
+          24,
+          27,
+          34,
+          22,
+          38,
+          41,
+          32,
+          26,
+          26,
+          30
+        ],
+        "psi_exact": 0.03696995413599102
+      }
+    }
+  },
+  "v1_later_evaluation": {
+    "overall_mae": 50.812,
+    "mae_by_group": {
+      "North Jetty": 28.7167,
+      "South Jetty": 36.2904,
+      "Lagoon": 78.5272
+    },
+    "counts_by_group": {
+      "North Jetty": 94,
+      "South Jetty": 86,
+      "Lagoon": 120
+    },
+    "mean_error_by_group": {
+      "North Jetty": 14.7934,
+      "South Jetty": 25.149,
+      "Lagoon": -64.2599
+    },
+    "worst_served_group": "Lagoon",
+    "missing_group_rows": 0,
+    "unexpected_groups": {}
+  },
+  "chronological_split": {
+    "total_rows": 300,
+    "train_fraction": 0.7,
+    "train_rows": 210,
+    "eval_rows": 90,
+    "train_date_min": "2026-07-01",
+    "train_date_max": "2026-08-13",
+    "eval_date_min": "2026-08-13",
+    "eval_date_max": "2026-08-31"
+  },
+  "retraining": {
+    "model_type": "ridge",
+    "hyperparameters": {
+      "alpha": 1.0
+    },
+    "train_clean_rows": 1000,
+    "later_train_70_rows": 210,
+    "combined_v2_train_rows": 1210,
+    "later_check_30_rows": 90,
+    "v1_run_id": "7080b80a5cb34d0dbe8431296dd6e767",
+    "v1_version": 1,
+    "v2_run_id": "86736bcb71d54fb1a5c33c39b4b0b704",
+    "v2_version": 2
+  },
+  "promotion_gate": {
+    "promoted": true,
+    "decision": "promote",
+    "mae_v1_on_check": 53.7256,
+    "mae_v2_on_check": 49.5223,
+    "promotion_threshold_mae": 51.0394,
+    "improvement_ratio": 0.95,
+    "relative_reduction_pct": 7.82,
+    "reason": "v2 check MAE (49.5223) <= 0.95 * v1 check MAE (51.0394); achieved 7.82% MAE reduction."
+  },
+  "registry_state": {
+    "tracking_uri": "sqlite:///mlflow.db",
+    "experiment_name": "mp211_fishing_catch",
+    "registered_model_name": "mp211_catch_regressor",
+    "champion_alias": "champion",
+    "champion_version": 2,
+    "model_output_path": "D:\\ExtraProjects\\MLOps_miniproject\\G147_MP211\\models\\model.joblib"
+  }
+}

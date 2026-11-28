@@ -17,7 +17,7 @@ paths:
   training_report: "reports/training_metrics.json"
   model_output: "models/model.joblib"
   predictions_output: "predictions/holdout_predictions.csv"
-  monitoring_report: "monitoring/drift_report.json"
+  monitoring_report: "reports/monitoring_report.json"
 
 features:
   numeric:
@@ -72,6 +72,7 @@ mlflow:
 
 monitoring:
   psi_bins: 10
+  psi_epsilon: 0.000001
   later_train_fraction: 0.7
   promotion_improvement_ratio: 0.95
   harbours:

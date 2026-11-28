@@ -41,22 +41,22 @@ tracking:
   experiment_name: "mp211_fishing_catch"
   best_run_id: "7080b80a5cb34d0dbe8431296dd6e767"        # the MLflow run id of your v1 model
   registered_model_name: "mp211_catch_regressor"
-  champion_version: 1
+  champion_version: 2
 
 monitoring:
   psi:                     # cleaned train.csv vs later.csv, 10 bins
-    trip_hours: null
-    distance_from_shore_km: null
-    crew: null
-    wave_height_m: null
-    water_temp_c: null
-    net_length_m: null
-  most_drifted_feature: null
+    trip_hours: 0.0325
+    distance_from_shore_km: 0.0437
+    crew: 0.027
+    wave_height_m: 5.2959
+    water_temp_c: 0.0739
+    net_length_m: 0.037
+  most_drifted_feature: "wave_height_m"
   mae_by_group:            # v1 on later.csv, per value of harbour
-    'North Jetty': null
-    'South Jetty': null
-    'Lagoon': null
-  worst_served_group: null
-  mae_v1_on_check: null    # v1 on the last 30% of later.csv (by date)
-  mae_v2_on_check: null    # v2 on the same rows
-  decision: null           # promote or keep
+    'North Jetty': 28.7167
+    'South Jetty': 36.2904
+    'Lagoon': 78.5272
+  worst_served_group: "Lagoon"
+  mae_v1_on_check: 53.7256    # v1 on the last 30% of later.csv (by date)
+  mae_v2_on_check: 49.5223    # v2 on the same rows
+  decision: "promote"           # promote or keep
