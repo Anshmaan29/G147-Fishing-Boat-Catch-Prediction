@@ -1,0 +1,79 @@
+project:
+  group_id: "G147"
+  problem_id: "MP211"
+  title: "Fishing Boat Catch (Kochi)"
+  target_column: "catch_kg"
+  id_column: "record_id"
+  date_column: "date"
+  group_column: "harbour"
+
+paths:
+  raw_train: "data/raw/train.csv"
+  raw_later: "data/raw/later.csv"
+  raw_holdout: "data/raw/holdout_features.csv"
+  processed_train: "data/processed/train_clean.csv"
+  findings: "reports/findings.yaml"
+  audit_report: "reports/data_audit.json"
+  model_output: "models/model.joblib"
+  predictions_output: "predictions/holdout_predictions.csv"
+  monitoring_report: "monitoring/drift_report.json"
+
+features:
+  numeric:
+    - "trip_hours"
+    - "distance_from_shore_km"
+    - "crew"
+    - "wave_height_m"
+    - "water_temp_c"
+    - "net_length_m"
+  categorical:
+    - "boat"
+    - "harbour"
+
+validation:
+  max_wave_height_m: 5.0
+  min_trip_hours: 1.5
+
+data_quality:
+  target_typo_factor: 10.0
+  target_typo_strategy: "divide"
+  unit_mixup_candidate_factors: [10, 12, 60, 100, 1000]
+  stuck_sensor_min_run_rows: 15
+  stuck_sensor_min_run_days: 5
+
+training:
+  random_state: 42
+  validation_size: 0.2
+  cv_folds: 5
+  models:
+    ridge:
+      alpha: 1.0
+    random_forest:
+      n_estimators: 200
+      max_depth: 12
+      min_samples_leaf: 2
+    hist_gradient_boosting:
+      max_iter: 250
+      learning_rate: 0.05
+      max_depth: 6
+      min_samples_leaf: 10
+    gradient_boosting:
+      n_estimators: 200
+      learning_rate: 0.05
+      max_depth: 4
+      subsample: 0.9
+
+mlflow:
+  tracking_uri: "sqlite:///mlflow.db"
+  experiment_name: "mp211_fishing_catch"
+  registered_model_name: "mp211_catch_regressor"
+  champion_alias: "champion"
+
+monitoring:
+  psi_bins: 10
+  later_train_fraction: 0.7
+  promotion_improvement_ratio: 0.95
+  harbours:
+    - "North Jetty"
+    - "South Jetty"
+    - "Lagoon"
