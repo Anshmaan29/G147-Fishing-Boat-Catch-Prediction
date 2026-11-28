@@ -11,7 +11,7 @@ import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
-from app.main import app, logger
+from app.main import StdoutStreamHandler, app, configure_json_logger
 
 
 VALID_PAYLOAD: dict[str, Any] = {
@@ -131,9 +131,12 @@ def test_predict_rejects_missing_or_extra_fields(restore_app_model: None) -> Non
 def test_predict_emits_structured_json_log_line_to_stdout(
     capsys: pytest.CaptureFixture[str], restore_app_model: None
 ) -> None:
-    # Ensure stdout-only handler configuration (never writes to log files)
-    assert len(logger.handlers) == 1
-    assert all(not isinstance(h, logging.FileHandler) for h in logger.handlers)
+    # Verify our logger factory attaches only a stdout StreamHandler (never a FileHandler)
+    fresh_logger = configure_json_logger("mp211.api.handler_check")
+    assert len(fresh_logger.handlers) == 1
+    assert isinstance(fresh_logger.handlers[0], StdoutStreamHandler)
+    assert not isinstance(fresh_logger.handlers[0], logging.FileHandler)
+    assert fresh_logger.propagate is False
 
     app.state.model = _SpyModel()
     with TestClient(app) as client:
