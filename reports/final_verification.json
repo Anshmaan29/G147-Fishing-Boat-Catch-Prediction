@@ -1,0 +1,174 @@
+{
+  "generated_at_utc": "2026-11-28T16:54:33.725530+00:00",
+  "project": {
+    "group_id": "G147",
+    "problem_id": "MP211",
+    "title": "Fishing Boat Catch Prediction \u2014 Kochi"
+  },
+  "checklist": [
+    {
+      "id": 1,
+      "area": "Repository layout and required files",
+      "status": "PASS",
+      "evidence": "All 28 handbook-required files verified present."
+    },
+    {
+      "id": 2,
+      "area": "README project/group information",
+      "status": "PASS",
+      "evidence": "README.md includes title, G147, MP211, all 4 enrolment numbers from GROUP.md, architecture, commands, and actual measured metrics."
+    },
+    {
+      "id": 3,
+      "area": "Dependency pins",
+      "status": "PASS",
+      "evidence": "requirements.txt has 13 exact == pinned cross-platform packages; requirements-dev.txt pins dvc==3.67.1."
+    },
+    {
+      "id": 4,
+      "area": "params.yaml loaded via yaml.safe_load",
+      "status": "PASS",
+      "evidence": "src/mp211/utils.py load_params() uses yaml.safe_load and is imported across data, train, monitoring, predict, and app."
+    },
+    {
+      "id": 5,
+      "area": "Data quality audit and cleaning",
+      "status": "PASS",
+      "evidence": "All 7 issues programmatically audited (3 present: leaking_column=kg_sold_at_auction, target_typos=8, spelling_variants=boat/3; 4 absent); train_clean.csv (1000x11) and reports/findings.yaml verified."
+    },
+    {
+      "id": 6,
+      "area": "DVC tracking and original data integrity",
+      "status": "PASS",
+      "evidence": "dvc status: 'Data and pipelines are up to date.'; train.csv.dvc & later.csv.dvc match original MD5/size; train.csv & later.csv gitignored; holdout_features.csv in Git; all 3 raw CSV SHA-256 hashes unchanged."
+    },
+    {
+      "id": 7,
+      "area": "Training pipeline and MLflow experiment",
+      "status": "PASS",
+      "evidence": "sqlite:///mlflow.db committed; experiment mp211_fishing_catch has 5 runs (4 v1 + 1 v2), all logging data_sha256 and MAE metrics; v1 winner Ridge (cv_mae=20.6720, val_mae=20.8744, run_id=7080b80a5cb34d0dbe8431296dd6e767)."
+    },
+    {
+      "id": 8,
+      "area": "Registered v1/v2 models and @champion alias",
+      "status": "PASS",
+      "evidence": "mp211_catch_regressor has Version 1 (v1 intact, run_id=7080b80a5cb34d0dbe8431296dd6e767) and Version 2 (v2 @champion, run_id=86736bcb71d54fb1a5c33c39b4b0b704); models/model.joblib parity max diff=0.00e+00."
+    },
+    {
+      "id": 9,
+      "area": "FastAPI /health, /predict, Pydantic rules & JSON logging",
+      "status": "PASS",
+      "evidence": "app/main.py serves GET /health -> {status: ok} and POST /predict (8 exact fields, le=5, ge=1.5 -> 422 before model) with 1 JSON log line per prediction on stdout (zero FileHandler)."
+    },
+    {
+      "id": 10,
+      "area": "Automated pytest suite and TestClient usage",
+      "status": "PASS",
+      "evidence": "pytest -v: 29 passed, 0 failed across 5 test modules (including FastAPI TestClient); zero dependency on DVC-ignored raw train.csv/later.csv."
+    },
+    {
+      "id": 11,
+      "area": "Docker build and runtime checks (v2 champion)",
+      "status": "PASS",
+      "evidence": "Built mp211-api:1.0 (sha256:6b7088cf22863ba9414f0e45412043ba769e893dda5fc66271d2553c4114bab9|map[8000/tcp:map[]]|[uvicorn app.main:app --host 0.0.0.0 --port 8000]); live container returned 200 /health, 200 /predict=371.1066 (exact v2 match, != v1 371.8951), 422 on invalid inputs, valid JSON stdout logs; test container removed."
+    },
+    {
+      "id": 12,
+      "area": "GitHub Actions CI workflow",
+      "status": "NOT YET VERIFIED",
+      "evidence": "Local check PASS: .github/workflows/ci.yml starts with 'on:', triggers on push/pull_request, uses Python 3.12, installs requirements.txt, runs pytest. Cloud GitHub Actions run NOT YET VERIFIED because no remote push has occurred."
+    },
+    {
+      "id": 13,
+      "area": "Kubernetes Deployment and Service manifests",
+      "status": "PASS",
+      "evidence": "k8s/deployment.yaml (mp211-api, replicas=4, mp211-api:1.0, port 8000, readiness 5s / liveness 20s on /health) and k8s/service.yaml (mp211-svc, ClusterIP, 80->8000, matching selector) validated via PyYAML & YAML 1.2. Live cluster deployment: NOT APPLICABLE (not required by handbook)."
+    },
+    {
+      "id": 14,
+      "area": "PSI monitoring, per-harbour MAE, v2 retraining & promotion",
+      "status": "PASS",
+      "evidence": "10-bin PSI most_drifted=wave_height_m (5.2959); worst_served_group=Lagoon (v1 MAE=78.5272); chronological 70/30 check: v1=53.7256 -> v2=49.5223 (-7.82% <= 0.95*v1) -> decision=promote; zero eval leakage."
+    },
+    {
+      "id": 15,
+      "area": "Holdout predictions exact schema and coverage",
+      "status": "PASS",
+      "evidence": "predictions/holdout_predictions.csv verified independently: exact columns ['record_id', 'prediction'], 250 unique IDs (R50001..R50250), 0 nulls/NaNs/negatives, generated by @champion v2."
+    }
+  ],
+  "external_submission_blockers": [
+    {
+      "item": "Public GitHub repository & private-window visibility check",
+      "status": "NOT YET VERIFIED",
+      "detail": "No Git remote configured or pushed yet."
+    },
+    {
+      "item": "Green GitHub Actions CI run on GitHub Actions tab",
+      "status": "NOT YET VERIFIED",
+      "detail": "Requires pushing branch to GitHub and confirming cloud runner passes."
+    },
+    {
+      "item": "Genuine commits from all 4 group members under own GitHub accounts",
+      "status": "NOT YET VERIFIED",
+      "detail": "Local commits so far are solely under Sanchit Kukreja; other three members must make genuine commits from their own accounts."
+    },
+    {
+      "item": "Individual submission form filled by all 4 members with identical repo link",
+      "status": "NOT YET VERIFIED",
+      "detail": "Deadline per STUDENT_HANDBOOK.md: Sun 29 Nov 2026, 11:59 PM."
+    },
+    {
+      "item": "Unstaged user edit in PROBLEM.md",
+      "status": "PRESERVED",
+      "detail": "Trailing two-space line at line 119 left untouched per user instructions; decide whether to discard before final push."
+    }
+  ],
+  "raw_csv_sha256": {
+    "data/raw/train.csv": "0faf352daec89cba65bd40f53b507344e2c4446a1940cb33469bca7c303ee1c4",
+    "data/raw/later.csv": "28736cc4a8d193545f91fb32a6ccd9d1792d351bcb00317205f4ae4bc3283fe9",
+    "data/raw/holdout_features.csv": "0e3507091e050c007aafe720160285f677d81faeec7dd36896df3f72d93fe306"
+  },
+  "dvc_status": "Data and pipelines are up to date.",
+  "pytest_summary": {
+    "passed": 29,
+    "failed": 0
+  },
+  "mlflow_registry": {
+    "tracking_uri": "sqlite:///mlflow.db",
+    "experiment_name": "mp211_fishing_catch",
+    "total_runs": 5,
+    "registered_model_name": "mp211_catch_regressor",
+    "v1_version": 1,
+    "v1_run_id": "7080b80a5cb34d0dbe8431296dd6e767",
+    "v2_version": 2,
+    "v2_run_id": "86736bcb71d54fb1a5c33c39b4b0b704",
+    "champion_alias_version": 2,
+    "joblib_parity_max_diff": 0.0
+  },
+  "docker_verification": {
+    "image": "mp211-api:1.0",
+    "inspect": "sha256:6b7088cf22863ba9414f0e45412043ba769e893dda5fc66271d2553c4114bab9|map[8000/tcp:map[]]|[uvicorn app.main:app --host 0.0.0.0 --port 8000]",
+    "v2_prediction_verified": 371.1066,
+    "v1_prediction_reference": 371.8951,
+    "health_200": true,
+    "validation_422": true,
+    "stdout_json_logs": true,
+    "test_container_cleaned_up": true
+  },
+  "holdout_validation": {
+    "passed": true,
+    "columns": [
+      "record_id",
+      "prediction"
+    ],
+    "row_count": 250,
+    "unique_record_ids": 250,
+    "null_count": 0,
+    "min_prediction": 42.1479,
+    "median_prediction": 275.3218,
+    "mean_prediction": 268.2293,
+    "max_prediction": 485.3998,
+    "negative_prediction_count": 0
+  }
+}
