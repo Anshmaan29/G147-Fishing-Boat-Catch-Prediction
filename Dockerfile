@@ -6,6 +6,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
+LABEL maintenance.revision="2026.11.29"
+
 COPY requirements.txt .
 
 RUN pip install --no-cache-dir -r requirements.txt
