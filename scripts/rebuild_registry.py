@@ -24,7 +24,7 @@ STAGES = (
     ("mp211.predict",),
 )
 
-
+#not defining that.
 def rebuild_registry(archive_path: Path, output_dir: Path) -> None:
     output_dir = output_dir.expanduser().resolve()
     audit = json.loads((PROJECT_ROOT / "reports/data_audit.json").read_text(encoding="utf-8"))
@@ -32,6 +32,7 @@ def rebuild_registry(archive_path: Path, output_dir: Path) -> None:
     datasets: dict[str, bytes] = {}
     with ZipFile(archive_path.expanduser()) as archive:
         for filename in RAW_FILES:
+            
             member = f"G147_MP211/data/{filename}"
             try:
                 with archive.open(member) as source:
@@ -61,6 +62,7 @@ def rebuild_registry(archive_path: Path, output_dir: Path) -> None:
         **os.environ,
         "PYTHONPATH": str(output_dir / "src"),
         "MLFLOW_REGISTRY_URI": "sqlite:///mlflow.db",
+        
     }
     for module, *flags in STAGES:
         subprocess.run([sys.executable, "-m", module, *flags], cwd=output_dir, env=env, check=True)
