@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Estimate the catch for a fishing trip off Kochi using the G147 Ridge Regression model.">
+  <meta name="theme-color" content="#211e22">
+  <title>Catch Forecast | Kochi Fishery</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./forecast.mjs"></script>
+</head>
+<body>
+  <header class="site-header shell">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Kochi Fishery</a>
+    <a class="project-link" href="https://github.com/Sanchitk99/G147-Fishing-Boat-Catch-Prediction">Project on GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">Catch forecast.</h1>
+        <p>Estimate the catch before boats return to plan ice and transport.</p>
+      </div>
+      <div class="model-status" id="model-status" role="status">Loading model…</div>
+    </section>
+
+    <div class="workspace">
+      <section class="trip" aria-labelledby="trip-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="trip-title">Trip details</h2>
+            <p>Enter the conditions for one fishing trip.</p>
+          </div>
+          <button type="button" class="outline" id="sample" disabled>Use example</button>
+        </div>
+
+        <form id="trip-form">
+          <div class="fields">
+            <label>Boat type
+              <select name="boat" required>
+                <option value="country_boat">Country boat</option>
+                <option value="motorised" selected>Motorised</option>
+                <option value="trawler">Trawler</option>
+              </select>
+            </label>
+            <label>Harbour
+              <select name="harbour" required>
+                <option>North Jetty</option>
+                <option>South Jetty</option>
+                <option>Lagoon</option>
+              </select>
+            </label>
+            <label>Trip duration
+              <span class="input-wrap"><input name="trip_hours" type="number" min="1.5" step="any" value="10.5" required aria-label="Trip duration in hours" aria-describedby="hours-hint"><span aria-hidden="true">h</span></span>
+              <small id="hours-hint">At least 1.5 h</small>
+            </label>
+            <label>Distance from shore
+              <span class="input-wrap"><input name="distance_from_shore_km" type="number" min="0" step="any" value="25" required aria-label="Distance from shore in kilometres"><span aria-hidden="true">km</span></span>
+            </label>
+            <label>Crew size
+              <span class="input-wrap"><input name="crew" type="number" min="1" step="1" value="7" required><span aria-hidden="true">people</span></span>
+            </label>
+            <label>Average wave height
+              <span class="input-wrap"><input name="wave_height_m" type="number" min="0" max="5" step="any" value="1.5" required aria-label="Average wave height in metres" aria-describedby="wave-hint"><span aria-hidden="true">m</span></span>
+              <small id="wave-hint">Up to 5 m</small>
+            </label>
+            <label>Water temperature
+              <span class="input-wrap"><input name="water_temp_c" type="number" step="any" value="27" required aria-label="Water temperature in degrees Celsius"><span aria-hidden="true">°C</span></span>
+            </label>
+            <label>Net length
+              <span class="input-wrap"><input name="net_length_m" type="number" min="0" step="any" value="800" required aria-label="Net length in metres"><span aria-hidden="true">m</span></span>
+            </label>
+          </div>
+          <button id="predict" class="primary" type="submit" disabled>Estimate catch</button>
+          <p id="form-error" class="error" role="alert" hidden></p>
+          <noscript><p>Enable JavaScript to calculate a forecast in this browser.</p></noscript>
+        </form>
+      </section>
+
+      <section class="result" aria-labelledby="receipt-title">
+        <div class="receipt">
+          <div class="receipt-header">
+            <span>Kochi Fishery</span>
+            <span>G147 / MP211</span>
+          </div>
+          <h2 id="receipt-title">Forecast receipt</h2>
+          <dl class="trip-summary">
+            <div><dt>Boat</dt><dd id="receipt-boat">…</dd></div>
+            <div><dt>Harbour</dt><dd id="receipt-harbour">…</dd></div>
+            <div><dt>Duration</dt><dd id="receipt-duration">…</dd></div>
+            <div><dt>Wave height</dt><dd id="receipt-wave">…</dd></div>
+          </dl>
+          <div class="receipt-total">
+            <span>Estimated catch</span>
+            <output id="estimate" aria-label="Estimated catch"><strong id="catch">…</strong> <span>kg</span></output>
+          </div>
+          <p id="receipt-note">Run a forecast to print the estimate here.</p>
+          <div class="receipt-footer"><span aria-hidden="true" class="barcode"></span><span>Ridge Regression</span></div>
+        </div>
+        <button type="button" class="outline download" id="download" disabled>Download receipt <span aria-hidden="true">↓</span></button>
+      </section>
+    </div>
+
+    <details class="model-details">
+      <summary>Model evaluation <span aria-hidden="true">+</span></summary>
+      <p>The team compared both model versions on the same 90 trips. Mean absolute error (MAE) measures how far predictions were from the actual catch, in kilograms.</p>
+      <dl class="evaluation">
+        <div><dt>Original model MAE</dt><dd>53.73 kg</dd></div>
+        <div><dt>Retrained model MAE</dt><dd>49.52 kg</dd></div>
+        <div><dt>Error reduction</dt><dd>7.82%</dd></div>
+      </dl>
+      <a href="https://github.com/Sanchitk99/G147-Fishing-Boat-Catch-Prediction/blob/main/reports/monitoring_report.json">View the monitoring report</a>
+    </details>
+  </main>
+
+  <footer class="site-footer shell"><span>G147 · Fishing Boat Catch Prediction</span><span>Simulated coursework project</span></footer>
+</body>
+</html>

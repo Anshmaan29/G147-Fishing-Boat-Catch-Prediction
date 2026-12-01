@@ -56,6 +56,18 @@ def test_health_endpoint_returns_ok() -> None:
     assert response.json() == {"status": "ok"}
 
 
+def test_dashboard_and_browser_model_are_served() -> None:
+    with TestClient(app) as client:
+        dashboard = client.get("/")
+        model = client.get("/forecast/model.json")
+
+    assert dashboard.status_code == 200
+    assert dashboard.url.path == "/forecast/"
+    assert "Catch forecast" in dashboard.text
+    assert model.status_code == 200
+    assert len(model.json()["numeric"]) == 6
+
+
 def test_health_endpoint_returns_503_when_champion_is_missing(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path, restore_app_model: None
 ) -> None:

@@ -17,6 +17,7 @@ COPY params.yaml .
 COPY src/ ./src/
 COPY app/ ./app/
 COPY models/ ./models/
+COPY docs/ ./docs/
 
 EXPOSE 8000
 

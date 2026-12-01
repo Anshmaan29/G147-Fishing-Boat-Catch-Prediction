@@ -15,6 +15,8 @@ from typing import Any
 import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import RedirectResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -256,3 +258,11 @@ def predict(request: PredictionRequest) -> PredictionResponse:
         },
     )
     return PredictionResponse(catch_kg=pred_value, prediction=pred_value)
+
+
+@app.get("/", include_in_schema=False)
+def dashboard() -> RedirectResponse:
+    return RedirectResponse(url="forecast/")
+
+
+app.mount("/forecast", StaticFiles(directory=PROJECT_ROOT / "docs", html=True), name="forecast")

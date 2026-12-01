@@ -5,6 +5,12 @@
 **Problem ID:** `MP211` (Fishing Boat Catch — Kochi)  
 **Faculty:** Ravi Pratap | **Batch:** 42  
 
+## Interactive forecast
+
+Open the [GitHub Pages dashboard](https://anshmaan29.github.io/G147-Fishing-Boat-Catch-Prediction/) to enter trip details, estimate the catch, and download a receipt. For a local preview, run `uvicorn app.main:app` and open `http://127.0.0.1:8000/`.
+
+The dashboard evaluates the trained Ridge model in the browser using the parameters in `docs/model.json`. After replacing `models/model.joblib` with a new Ridge model, run `python scripts/export_browser_model.py` to update the browser export. The Python API remains available through `/predict`.
+
 ## Group Members
 
 | Enrolment Number | Member Name |
