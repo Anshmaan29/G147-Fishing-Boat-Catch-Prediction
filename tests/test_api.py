@@ -95,8 +95,8 @@ def test_predict_endpoint_succeeds_with_champion_model() -> None:
     assert body["catch_kg"] > 0.0
 
 
-@pytest.mark.parametrize("bad_wave", [5.01, 6.5, 12.0])
-def test_predict_rejects_wave_height_above_5_before_model(
+@pytest.mark.parametrize("bad_wave", [4.01, 5.0, 12.0])
+def test_predict_rejects_wave_height_above_4_before_model(
     bad_wave: float, restore_app_model: None
 ) -> None:
     spy = _SpyModel()
@@ -128,7 +128,7 @@ def test_predict_rejects_trip_hours_below_1_5_before_model(
 def test_predict_accepts_exact_boundary_values(restore_app_model: None) -> None:
     spy = _SpyModel()
     app.state.model = spy
-    boundary_payload = {**VALID_PAYLOAD, "wave_height_m": 5.0, "trip_hours": 1.5}
+    boundary_payload = {**VALID_PAYLOAD, "wave_height_m": 4.0, "trip_hours": 1.5}
 
     with TestClient(app) as client:
         response = client.post("/predict", json=boundary_payload)

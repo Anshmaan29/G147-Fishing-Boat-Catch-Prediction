@@ -102,8 +102,8 @@ class PredictionRequest(BaseModel):
     )
     wave_height_m: float = Field(
         ...,
-        le=5,
-        description="Average wave height in metres (client rule: <= 5).",
+        le=4,
+        description="Average wave height in metres (maximum: 4).",
     )
     water_temp_c: float = Field(
         ...,

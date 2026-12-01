@@ -38,7 +38,7 @@ Before fishing boats return to shore, the cooperative must book the right quanti
 | `trip_hours` | numeric (`float`) | hours (API constraint: `>= 1.5`) |
 | `distance_from_shore_km` | numeric (`float`) | kilometres |
 | `crew` | numeric (`int`) | crew count on board |
-| `wave_height_m` | numeric (`float`) | metres (API constraint: `<= 5`) |
+| `wave_height_m` | numeric (`float`) | metres (API constraint: `<= 4`) |
 | `water_temp_c` | numeric (`float`) | degrees Celsius |
 | `net_length_m` | numeric (`int`/`float`) | metres |
 | `boat` | categorical (`str`) | `country_boat`, `motorised`, `trawler` |
@@ -317,7 +317,7 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000
 ### Endpoints & Client Validation Rules
 - `GET /health` returns HTTP `200` with `{"status": "ok"}` once the champion model is loaded. It returns HTTP `503` while the model is unavailable.
 - `POST /predict` -> expects exact 8 fields (`ConfigDict(extra="forbid")`), enforcing:
-  - `wave_height_m <= 5` (`Field(..., le=5)`) — rejects `> 5` with HTTP `422` before model inference
+  - `wave_height_m <= 4` (`Field(..., le=4)`) — rejects `> 4` with HTTP `422` before model inference
   - `trip_hours >= 1.5` (`Field(..., ge=1.5)`) — rejects `< 1.5` with HTTP `422` before model inference
 - **Logging:** Python `logging` writes **one JSON line per prediction to `stdout`** (`event`, `endpoint`, `status_code`, `boat`, `harbour`, `predicted_catch_kg`, `latency_ms`, `timestamp`) with zero file handlers and zero personal customer data.
 
@@ -342,7 +342,7 @@ curl -X POST http://localhost:8000/predict \
   }'
 # Expected response (v2 @champion): {"catch_kg": 371.1066, "prediction": 371.1066}
 
-# Invalid wave height (> 5) -> HTTP 422
+# Invalid wave height (> 4) -> HTTP 422
 curl -X POST http://localhost:8000/predict \
   -H "Content-Type: application/json" \
   -d '{
